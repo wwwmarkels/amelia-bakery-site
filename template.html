@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#141110">
+<title>Amelia Bakery &amp; Cafe — Homemade Pies, Cakes &amp; Coffee in Auckland CBD</title>
+<meta name="description" content="Amelia Bakery and Cafe, B/77 Victoria Street West, Auckland CBD. Homemade pies, carrot cake, bagels, coffee, frappés and smoothies. 4.9 stars on Google. Pick-up and Uber Eats delivery.">
+<meta property="og:title" content="Amelia Bakery &amp; Cafe — Auckland CBD">
+<meta property="og:description" content="Freshly baked in the heart of the city. Homemade pies, carrot cake &amp; good coffee. Open daily till 4 PM.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          oat: '#FBF6EF',
+          sage: '#F1E9DC',
+          espresso: '#141110',
+          tile: '#8C5A2B',
+          fern: '#55693F',
+          amber: '#D9A441',
+        },
+        fontFamily: {
+          serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          sans: ['Manrope', 'system-ui', 'sans-serif'],
+        },
+        screens: { xs: '400px', '3xl': '1920px' },
+      },
+    },
+  };
+</script>
+
+<style>
+  /* ---------- Base & layout protection ---------- */
+  html {
+    /* Fluid root: 16px on phones, grows gently up to 20px on 4K so the whole layout scales */
+    font-size: clamp(16px, 0.42vw + 11px, 20px);
+    -webkit-text-size-adjust: 100%;
+  }
+  html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  body { font-family: 'Manrope', system-ui, sans-serif; background:#FBF6EF; color:#141110; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  img, svg, video { max-width: 100%; }
+  ::selection { background:#D9A441; color:#141110; }
+  :focus-visible { outline: 2px solid #D9A441; outline-offset: 3px; border-radius: 999px; }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  /* ---------- Fluid type & spacing ---------- */
+  .t-display { font-size: clamp(2.05rem, 0.95rem + 5.1vw, 5.25rem); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+  .t-h2      { font-size: clamp(1.9rem, 1.2rem + 3.1vw, 3.75rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+  .t-h3      { font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.4rem); line-height: 1.1; text-wrap: balance; }
+  .t-lead    { font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem); line-height: 1.65; text-wrap: pretty; }
+  .t-eyebrow { font-size: clamp(.7rem, .66rem + .15vw, .8rem); letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+  .section-y { padding-block: clamp(4.5rem, 3rem + 6vw, 9rem); }
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2rem); }
+  @media (min-width: 2400px) { .wrap { max-width: 92rem; } }
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+
+  /* ---------- Text mask reveal (words wrapped by JS) ---------- */
+  .w  { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .06em .12em 0; margin: 0 -.06em -.12em 0; }
+  .wi { display: inline-block; will-change: transform; }
+
+  /* ---------- Decorative ---------- */
+  .tile-pattern {
+    background-color:#2B5B6C;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(250,248,244,.18) 0 18%, transparent 19%),
+      linear-gradient(45deg, rgba(250,248,244,.10) 25%, transparent 25%, transparent 75%, rgba(250,248,244,.10) 75%),
+      linear-gradient(45deg, rgba(250,248,244,.10) 25%, transparent 25%, transparent 75%, rgba(250,248,244,.10) 75%);
+    background-size: 28px 28px; background-position: 0 0, 0 0, 14px 14px;
+  }
+  .blob-1 { border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%; }
+  .blob-2 { border-radius: 42% 58% 60% 40% / 52% 40% 60% 48%; }
+  .arch   { border-radius: 999px 999px 2rem 2rem; }
+  .photo  { display:block; width:100%; height:100%; object-fit: cover; }
+  .ph     { overflow: hidden; isolation: isolate; } /* parallax frame */
+  .ph > img { will-change: transform; }
+
+  @keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  .sway { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
+
+  /* CSS marquee fallback (replaced by GSAP's kinetic marquee when it loads) */
+  @keyframes marquee { to { transform: translate3d(-50%,0,0); } }
+  .marquee-track { animation: marquee 38s linear infinite; }
+  .gsap-on .marquee-track { animation: none; }
+
+  @keyframes ping2 { 75%,100% { transform: scale(2.2); opacity: 0; } }
+  .pulse-dot::before { content:""; position:absolute; inset:0; border-radius:999px; background: currentColor; animation: ping2 1.6s cubic-bezier(0,0,.2,1) infinite; }
+
+  /* ---------- Tactile feedback ---------- */
+  /* Tactile feedback uses the individual `scale`/`translate` properties so it never fights GSAP's `transform` */
+  .tap { transition: scale .22s cubic-bezier(.2,.8,.2,1), translate .3s cubic-bezier(.2,.8,.2,1), background-color .25s, color .25s, border-color .25s, box-shadow .25s; }
+  .tap:active { scale: .97; }
+  @media (hover: hover) {
+    .lift:hover { translate: 0 -2px; box-shadow: 0 12px 28px -14px rgba(20,17,16,.45); }
+    .menu-card:hover { translate: 0 -4px; box-shadow: 0 22px 44px -26px rgba(20,17,16,.4); }
+    .menu-card:hover .card-img { transform: scale(1.06); }
+  }
+  .menu-card { transition: translate .35s cubic-bezier(.2,.8,.2,1), scale .25s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .menu-card:active { scale: .98; }
+  .menu-card.is-animating { transition: none !important; }
+  .card-img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .dotted-leader { flex:1; border-bottom: 1.5px dotted rgba(20,17,16,.25); margin: 0 .5rem .4rem; min-width: .75rem; }
+
+  /* ---------- Tabs with sliding pill ---------- */
+  .tab-btn { position: relative; z-index: 1; color: rgba(251,246,239,.72); transition: color .35s; }
+  .tab-btn[aria-selected="true"] { color: #141110; }
+  .grain { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .tab-btn[aria-selected="true"] .tab-count { background:#C87D4B; color:#FAF8F4; }
+  #tab-pill { transition: transform .55s cubic-bezier(.65,0,.15,1), width .55s cubic-bezier(.65,0,.15,1); }
+
+  /* ---------- Navbar & drawer ---------- */
+  #navbar { transition: transform .5s cubic-bezier(.65,0,.15,1); }
+  #navbar.nav-hidden { transform: translateY(-140%); }
+  .burger span { display:block; height:2px; width:20px; background:currentColor; border-radius:2px; transition: transform .45s cubic-bezier(.65,0,.15,1), opacity .3s; }
+  .burger span + span { margin-top:5px; }
+  [aria-expanded="true"] .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  [aria-expanded="true"] .burger span:nth-child(2) { opacity: 0; }
+  [aria-expanded="true"] .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  #drawer { visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
+  #drawer[data-open="true"] { visibility: visible; opacity: 1; transition: opacity .45s ease; }
+  #drawer .d-item { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
+  #drawer[data-open="true"] .d-item { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .065s); }
+
+  #mobile-bar { transition: transform .5s cubic-bezier(.65,0,.15,1); }
+  body.drawer-open #mobile-bar { transform: translateY(130%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sway, .marquee-track, .pulse-dot::before { animation: none !important; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+  [hidden] { display:none !important; }
+</style>
+</head>
+
+<body>
+<a href="#menu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-oat focus:text-espresso focus:px-4 focus:py-3 focus:rounded-full">Skip to menu</a>
+
+<!-- ================= NAVBAR ================= -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 pt-[max(.75rem,env(safe-area-inset-top))]">
+  <div class="wrap">
+    <nav class="flex items-center justify-between gap-3 rounded-2xl bg-espresso/70 text-oat backdrop-blur-xl border border-oat/10 shadow-[0_10px_40px_-18px_rgba(0,0,0,.7)] pl-2 pr-1.5 py-1.5" aria-label="Main">
+      <a href="#top" class="tap flex items-center gap-2.5 min-h-12 shrink-0" aria-label="Amelia Bakery and Cafe — back to top">
+        <img src="{{IMG:logo}}" alt="" width="44" height="44" class="w-11 h-11 rounded-full object-cover ring-1 ring-oat/30">
+        <span class="flex flex-col leading-none">
+          <span class="font-serif text-[1.45rem] xs:text-[1.6rem] tracking-tight">Amelia</span>
+          <span class="text-[9px] xs:text-[10px] uppercase tracking-[.24em] text-oat/55 mt-0.5">Bakery &amp; Cafe</span>
+        </span>
+      </a>
+      <ul class="hidden lg:flex items-center gap-1 text-sm font-medium text-oat/75">
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-xl hover:bg-oat/10 hover:text-oat" href="#menu">Menu</a></li>
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-xl hover:bg-oat/10 hover:text-oat" href="#vibe">Dine in &amp; Order</a></li>
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-xl hover:bg-oat/10 hover:text-oat" href="#reviews">Reviews</a></li>
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-xl hover:bg-oat/10 hover:text-oat" href="#location">Visit</a></li>
+      </ul>
+      <div class="flex items-center gap-1.5">
+        <a href="tel:+6421396498" class="tap lift magnetic hidden xl:inline-flex items-center gap-2 rounded-xl border border-oat/20 px-5 min-h-12 text-sm font-semibold hover:bg-oat/10">
+          <i data-lucide="phone" class="w-4 h-4"></i> +64 21 396 498
+        </a>
+        <a href="https://www.ubereats.com/nz/store/amelia-bakery-and-cafe/REdj9CWEUzCaY-qaT-Zusg" target="_blank" rel="noopener" class="tap lift magnetic hidden sm:inline-flex items-center gap-2 rounded-xl bg-amber text-espresso px-5 min-h-12 text-sm font-bold hover:bg-oat">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i> Order Online
+        </a>
+        <button id="burger" type="button" class="tap lg:hidden grid place-items-center w-12 h-12 rounded-xl bg-amber text-espresso" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= MOBILE DRAWER ================= -->
+<div id="drawer" class="fixed inset-0 z-40 bg-espresso/85 text-oat backdrop-blur-xl lg:hidden" data-open="false" role="dialog" aria-modal="true" aria-label="Site menu" data-lenis-prevent>
+  <div class="h-full overflow-y-auto flex flex-col wrap pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <p class="d-item status-badge inline-flex self-start items-center gap-2 rounded-full bg-oat/10 border border-oat/10 px-4 py-2 text-[13px] font-semibold" style="--i:0"></p>
+    <nav class="mt-8" aria-label="Mobile">
+      <ul class="space-y-1">
+        <li class="d-item" style="--i:1"><a href="#menu" class="drawer-link tap flex items-baseline gap-4 border-b border-oat/10 py-4 min-h-12"><span class="text-sm text-amber font-semibold">01</span><span class="font-serif" style="font-size:clamp(2.2rem, 1.5rem + 4vw, 3.2rem)">Menu</span></a></li>
+        <li class="d-item" style="--i:2"><a href="#vibe" class="drawer-link tap flex items-baseline gap-4 border-b border-oat/10 py-4 min-h-12"><span class="text-sm text-amber font-semibold">02</span><span class="font-serif" style="font-size:clamp(2.2rem, 1.5rem + 4vw, 3.2rem)">Dine in &amp; Order</span></a></li>
+        <li class="d-item" style="--i:3"><a href="#reviews" class="drawer-link tap flex items-baseline gap-4 border-b border-oat/10 py-4 min-h-12"><span class="text-sm text-amber font-semibold">03</span><span class="font-serif" style="font-size:clamp(2.2rem, 1.5rem + 4vw, 3.2rem)">Reviews</span></a></li>
+        <li class="d-item" style="--i:4"><a href="#location" class="drawer-link tap flex items-baseline gap-4 border-b border-oat/10 py-4 min-h-12"><span class="text-sm text-amber font-semibold">04</span><span class="font-serif" style="font-size:clamp(2.2rem, 1.5rem + 4vw, 3.2rem)">Visit</span></a></li>
+      </ul>
+    </nav>
+    <div class="mt-auto pt-10 grid gap-3">
+      <a href="https://www.ubereats.com/nz/store/amelia-bakery-and-cafe/REdj9CWEUzCaY-qaT-Zusg" target="_blank" rel="noopener" class="d-item tap flex items-center justify-center gap-2 rounded-2xl bg-amber text-espresso min-h-14 py-4 font-bold" style="--i:5"><i data-lucide="shopping-bag" class="w-5 h-5"></i> Order on Uber Eats</a>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="tel:+6421396498" class="d-item tap flex items-center justify-center gap-2 rounded-2xl bg-oat text-espresso min-h-14 py-4 font-semibold" style="--i:6"><i data-lucide="phone" class="w-5 h-5"></i> Call</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Amelia+Bakery+and+Cafe,+77+Victoria+Street+West,+Auckland+CBD,+Auckland+1010" target="_blank" rel="noopener" class="d-item tap flex items-center justify-center gap-2 rounded-2xl border border-oat/25 min-h-14 py-4 font-semibold" style="--i:6"><i data-lucide="navigation" class="w-5 h-5"></i> Directions</a>
+      </div>
+      <p class="d-item text-center text-sm text-oat/55 mt-2" style="--i:7">B/77 Victoria Street West, Auckland CBD</p>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO (dark, centred, shop-window arches) ================= -->
+<section class="relative bg-espresso text-oat overflow-hidden pt-[calc(7.5rem+env(safe-area-inset-top))] sm:pt-40">
+  <div class="hero-blob absolute inset-x-0 mx-auto top-[22%] aspect-square rounded-full pointer-events-none" style="width:min(62rem,170vw);background:radial-gradient(circle at 50% 50%,rgba(217,164,65,.26),rgba(217,164,65,.06) 45%,transparent 68%)" aria-hidden="true"></div>
+  <div class="grain absolute inset-0 pointer-events-none opacity-[.06]" aria-hidden="true"></div>
+
+  <div class="wrap relative text-center">
+    <div class="flex flex-wrap justify-center gap-2">
+      <p class="hero-fade status-badge inline-flex items-center gap-2 rounded-full bg-oat/10 border border-oat/15 px-4 min-h-10 py-2 text-[12.5px] font-semibold" aria-live="polite">
+        <span class="relative inline-flex w-2 h-2 rounded-full bg-green-400 text-green-400 pulse-dot"></span> Open today • Closes at 4:00 PM
+      </p>
+      <p class="hero-fade inline-flex items-center gap-2 rounded-full bg-amber text-espresso px-4 min-h-10 py-2 text-[12.5px] font-bold">
+        ★ 4.9 on Google <span class="opacity-60 font-semibold">(137 reviews)</span>
+      </p>
+    </div>
+
+    <h1 class="split t-display font-serif mt-7 max-w-[15ch] mx-auto" data-hero>
+      Freshly baked in the heart of the <span class="relative inline-block italic text-amber">city.<svg class="absolute -bottom-[.1em] left-0 w-full h-[.2em] overflow-visible" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path id="underline" d="M2 8c30-6 60-7 116-2" stroke="#D9A441" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+    </h1>
+    <p class="hero-fade t-lead mt-6 text-oat/70 max-w-xl mx-auto">
+      Homemade pies, carrot cake, bagels and good coffee on Victoria Street West. Stay for the view, pick up on the go, or get it delivered.
+    </p>
+    <div class="hero-fade mt-8 flex flex-col xs:flex-row justify-center gap-3">
+      <a href="#menu" class="tap lift magnetic inline-flex items-center justify-center gap-2 rounded-2xl bg-oat text-espresso px-7 min-h-14 font-bold hover:bg-amber">
+        <i data-lucide="utensils" class="w-4 h-4"></i> See the Menu
+      </a>
+      <a href="https://www.ubereats.com/nz/store/amelia-bakery-and-cafe/REdj9CWEUzCaY-qaT-Zusg" target="_blank" rel="noopener" class="tap lift magnetic inline-flex items-center justify-center gap-2 rounded-2xl border border-oat/25 px-7 min-h-14 font-semibold hover:bg-oat/10">
+        <i data-lucide="bike" class="w-4 h-4"></i> Order Delivery
+      </a>
+    </div>
+    <ul class="hero-fade mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-oat/60">
+      <li class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber"></i> Open daily till 4pm</li>
+      <li class="inline-flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-amber"></i> NZ$10–20 per person</li>
+      <li class="inline-flex items-center gap-1.5"><i data-lucide="store" class="w-3.5 h-3.5 text-amber"></i> Dine in · Pick up · Delivery</li>
+    </ul>
+
+    <!-- Shop-window arches -->
+    <div class="relative mt-12 sm:mt-16">
+      <div class="hero-chip absolute z-10 left-1/2 -top-5 -ml-[7.5rem] w-[15rem] bg-oat text-espresso rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3 text-left">
+        <span class="grid place-items-center w-10 h-10 rounded-xl bg-amber/25 text-tile shrink-0"><i data-lucide="flame" class="w-5 h-5"></i></span>
+        <div class="leading-tight"><p class="text-[10px] uppercase tracking-wider text-espresso/55">Most popular</p><p class="font-serif text-lg">Steak &amp; Cheese Pie</p></div>
+      </div>
+      <div class="grid grid-cols-3 md:grid-cols-5 gap-2 sm:gap-4 items-end">
+        <figure class="hero-img ph hidden md:block rounded-t-full aspect-[3/4]" data-parallax="0.8">
+          <img class="photo" src="{{IMG:salmon-bagel}}" alt="Smoked salmon and avocado bagel" width="346" height="322" fetchpriority="high">
+        </figure>
+        <figure class="hero-img ph rounded-t-full aspect-[3/4.4]" data-parallax="1.2">
+          <img class="photo" src="{{IMG:steak-pie}}" alt="Steak and cheese pie, cut open" width="346" height="321">
+        </figure>
+        <figure class="hero-img ph rounded-t-full aspect-[3/5.2]" data-parallax="1.6">
+          <!-- REPLACE WITH AMELIA PHOTO: Carrot cake -->
+          <img class="photo" src="{{IMG:carrot-cake}}" alt="Carrot cake with cream cheese icing" width="432" height="463">
+        </figure>
+        <figure class="hero-img ph rounded-t-full aspect-[3/4.4]" data-parallax="1.2">
+          <img class="photo" src="{{IMG:cabinet}}" alt="The cabinet full of fresh baking" width="853" height="632">
+        </figure>
+        <figure class="hero-img ph hidden md:block rounded-t-full aspect-[3/4]" data-parallax="0.8">
+          <img class="photo" src="{{IMG:egg-croissant}}" alt="Scrambled egg croissant" width="346" height="321">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RIBBON MARQUEE ================= -->
+<div class="relative overflow-hidden py-6 sm:py-8 bg-oat" aria-label="Highlights: Carrot cake, homemade pies, fresh bagels, iced coffee, frappés, smoothies">
+  <div class="bg-amber text-espresso -rotate-[1.5deg] scale-x-[1.03] py-3 sm:py-4 shadow-[0_10px_30px_-15px_rgba(20,17,16,.5)]">
+    <div class="marquee-track flex w-max will-change-transform" aria-hidden="true">
+      <div class="marquee-set flex items-center shrink-0 font-serif whitespace-nowrap" style="font-size:clamp(1.5rem, 1rem + 2.6vw, 3.1rem)">
+        <span class="px-[.5em]">Carrot cake</span><i data-lucide="croissant" class="w-[.7em] h-[.7em] opacity-70"></i>
+        <span class="px-[.5em] italic">homemade pies</span><i data-lucide="croissant" class="w-[.7em] h-[.7em] opacity-70"></i>
+        <span class="px-[.5em]">fresh bagels</span><i data-lucide="croissant" class="w-[.7em] h-[.7em] opacity-70"></i>
+        <span class="px-[.5em] italic">iced coffee</span><i data-lucide="croissant" class="w-[.7em] h-[.7em] opacity-70"></i>
+        <span class="px-[.5em]">frappés</span><i data-lucide="croissant" class="w-[.7em] h-[.7em] opacity-70"></i>
+        <span class="px-[.5em] italic">smoothies</span><i data-lucide="croissant" class="w-[.7em] h-[.7em] opacity-70"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MENU (menu-board list) ================= -->
+<section id="menu" class="section-y pt-10 sm:pt-14 scroll-mt-24">
+  <div class="wrap">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="reveal t-eyebrow text-tile">Today at Amelia</p>
+      <h2 class="split t-h2 font-serif mt-3">The Menu</h2>
+      <p class="reveal mt-4 text-espresso/65">The cabinet changes every day, so pop in and see what's fresh out of the oven.</p>
+    </div>
+
+    <div class="reveal mt-9 -mx-4 sm:mx-0 flex sm:justify-center">
+      <div id="tab-scroller" class="overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-4 px-4 sm:px-0 max-w-full" data-lenis-prevent-horizontal>
+        <div role="tablist" aria-label="Menu categories" class="relative flex gap-1 w-max p-1.5 rounded-2xl bg-espresso">
+          <span id="tab-pill" class="absolute left-0 top-1.5 bottom-1.5 rounded-xl bg-amber" style="width:0" aria-hidden="true"></span>
+          <button role="tab" id="tab-savoury" aria-controls="panel" aria-selected="true" tabindex="0" data-cat="savoury" class="tab-btn tap snap-start inline-flex items-center gap-2 rounded-xl px-4 sm:px-5 min-h-12 text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="sandwich" class="w-4 h-4"></i> Sandwiches &amp; Savouries
+          </button>
+          <button role="tab" id="tab-pies" aria-controls="panel" aria-selected="false" tabindex="-1" data-cat="pies" class="tab-btn tap snap-start inline-flex items-center gap-2 rounded-xl px-4 sm:px-5 min-h-12 text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="chef-hat" class="w-4 h-4"></i> Pies &amp; Quiches
+          </button>
+          <button role="tab" id="tab-sweets" aria-controls="panel" aria-selected="false" tabindex="-1" data-cat="sweets" class="tab-btn tap snap-start inline-flex items-center gap-2 rounded-xl px-4 sm:px-5 min-h-12 text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="cake-slice" class="w-4 h-4"></i> Sweets &amp; Drinks
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p id="tab-caption" class="mt-6 text-center text-sm text-espresso/55 italic" aria-live="polite">Sandwiches &amp; savouries — made fresh every day</p>
+
+    <div id="panel" role="tabpanel" aria-labelledby="tab-savoury" class="mt-8 grid lg:grid-cols-2 gap-3 sm:gap-4 items-start">
+      <noscript><p class="col-span-full">Please enable JavaScript to browse the menu, or call us on +64 21 396 498.</p></noscript>
+    </div>
+
+    <div class="mt-10 text-center">
+      <a href="https://www.ubereats.com/nz/store/amelia-bakery-and-cafe/REdj9CWEUzCaY-qaT-Zusg" target="_blank" rel="noopener" class="tap lift inline-flex items-center justify-center gap-2 rounded-2xl bg-espresso text-oat px-7 min-h-14 font-semibold hover:bg-tile">
+        <i data-lucide="bike" class="w-4 h-4"></i> See the full menu on Uber Eats
+      </a>
+      <p class="mt-4 text-xs text-espresso/45">Prices from our Uber Eats menu; in-store prices may differ. Please tell us about any allergies when ordering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THREE WAYS ================= -->
+<section id="vibe" class="section-y bg-sage scroll-mt-24 relative overflow-hidden">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-12 gap-6 items-end">
+      <div class="lg:col-span-7 min-w-0">
+        <p class="reveal t-eyebrow text-tile">Dine in &amp; Order</p>
+        <h2 class="split t-h2 font-serif mt-3">Three ways to enjoy Amelia</h2>
+      </div>
+      <p class="reveal lg:col-span-5 text-espresso/65 t-lead">Sit down with a coffee, grab something on your way to work, or have lunch brought straight to your desk.</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-4 sm:gap-5">
+      <article class="bento tap group rounded-[1.75rem] bg-oat overflow-hidden flex flex-col">
+        <div class="ph aspect-[4/3]" data-parallax="1">
+          <img class="photo" style="object-position:50% 80%" src="{{IMG:pie-view}}" alt="A pie and an iced coffee by the window" width="432" height="463" loading="lazy">
+        </div>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+          <span class="font-serif text-5xl text-amber leading-none">01</span>
+          <h3 class="font-serif text-2xl mt-3">Dine in &amp; enjoy the view</h3>
+          <p class="mt-2 text-espresso/65 text-[15px]">Find a seat, take your time and enjoy a coffee with something warm from the oven.</p>
+        </div>
+      </article>
+      <article class="bento tap group rounded-[1.75rem] bg-espresso text-oat overflow-hidden flex flex-col">
+        <div class="ph aspect-[4/3]" data-parallax="1">
+          <img class="photo" src="{{IMG:cabinet}}" alt="The cabinet full of baking, ready to pick up" width="853" height="632" loading="lazy">
+        </div>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+          <span class="font-serif text-5xl text-amber leading-none">02</span>
+          <h3 class="font-serif text-2xl mt-3">Pick up on the go</h3>
+          <p class="mt-2 text-oat/70 text-[15px]">Order ahead and collect on your way past. Pies, bagels and coffee, ready when you are.</p>
+        </div>
+      </article>
+      <article class="bento tap group rounded-[1.75rem] bg-amber text-espresso overflow-hidden flex flex-col">
+        <div class="ph aspect-[4/3]" data-parallax="1">
+          <img class="photo" src="{{IMG:chicken-panini}}" alt="Chicken, avocado and cranberry panini" width="346" height="322" loading="lazy">
+        </div>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+          <span class="font-serif text-5xl text-espresso/40 leading-none">03</span>
+          <h3 class="font-serif text-2xl mt-3">Delivered to your door</h3>
+          <p class="mt-2 text-espresso/75 text-[15px]">Lunch at the office or treats at home, delivered through Uber Eats.</p>
+          <a href="https://www.ubereats.com/nz/store/amelia-bakery-and-cafe/REdj9CWEUzCaY-qaT-Zusg" target="_blank" rel="noopener" class="tap mt-auto pt-4 inline-flex items-center gap-1.5 min-h-12 font-bold underline underline-offset-4">Order now <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews" class="section-y scroll-mt-24">
+  <div class="wrap">
+    <div class="text-center">
+      <p class="reveal t-eyebrow text-tile">Reviews</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Amelia+Bakery+and+Cafe,+77+Victoria+Street+West,+Auckland+1010" target="_blank" rel="noopener" class="score tap inline-block mt-4">
+        <span class="font-serif leading-none block" style="font-size:clamp(5rem, 3rem + 10vw, 10rem)"><span class="count" data-to="4.9">4.9</span></span>
+        <span class="block text-amber tracking-[.3em] text-xl sm:text-2xl -mt-1" aria-hidden="true">★★★★★</span>
+        <span class="block mt-2 text-sm font-semibold text-espresso/70">from 137 Google reviews</span>
+      </a>
+      <h2 class="split t-h2 font-serif mt-6 max-w-[18ch] mx-auto">A little bakery the city loves.</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        <a href="https://www.facebook.com/61585464695261/" target="_blank" rel="noopener" class="score tap inline-flex items-center gap-2 rounded-full bg-sage px-4 min-h-12 text-sm font-semibold"><i data-lucide="facebook" class="w-4 h-4 text-tile"></i> 5.0 on Facebook</a>
+        <a href="https://www.ubereats.com/nz/store/amelia-bakery-and-cafe/REdj9CWEUzCaY-qaT-Zusg" target="_blank" rel="noopener" class="score tap inline-flex items-center gap-2 rounded-full bg-sage px-4 min-h-12 text-sm font-semibold"><i data-lucide="bike" class="w-4 h-4 text-tile"></i> 4.7 on Uber Eats</a>
+      </div>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-4 sm:gap-5">
+      <!-- REPLACE WITH REAL REVIEWS: paste genuine Google reviews (first name + source) with permission. -->
+      <article class="review rounded-[1.75rem] border border-espresso/10 p-6 sm:p-7 bg-oat">
+        <i data-lucide="quote" class="w-8 h-8 text-amber"></i>
+        <h3 class="font-serif text-2xl mt-4">The carrot cake</h3>
+        <p class="mt-2 text-espresso/70 leading-relaxed">Moist, spiced and crowned with cream cheese icing. One of the most photographed things on the counter.</p>
+      </article>
+      <article class="review rounded-[1.75rem] p-6 sm:p-7 bg-espresso text-oat">
+        <i data-lucide="quote" class="w-8 h-8 text-amber"></i>
+        <h3 class="font-serif text-2xl mt-4">Proper homemade pies</h3>
+        <p class="mt-2 text-oat/70 leading-relaxed">Flaky golden pastry and hearty fillings. The Steak &amp; Cheese is the most ordered item on the menu.</p>
+      </article>
+      <article class="review rounded-[1.75rem] border border-espresso/10 p-6 sm:p-7 bg-oat">
+        <i data-lucide="quote" class="w-8 h-8 text-amber"></i>
+        <h3 class="font-serif text-2xl mt-4">Friendly &amp; good value</h3>
+        <p class="mt-2 text-espresso/70 leading-relaxed">Warm service and fair prices, around NZ$10–20 a person, right in the middle of the CBD.</p>
+      </article>
+    </div>
+
+    <!-- Gallery mosaic -->
+    <div class="mt-14 sm:mt-20 grid grid-cols-2 sm:grid-cols-4 gap-2 xs:gap-3">
+      <div class="gal col-span-2 row-span-2 aspect-square rounded-[1.5rem] overflow-hidden"><img class="photo" src="{{IMG:cabinet}}" alt="Amelia's cabinet of baking" width="853" height="632" loading="lazy"></div>
+      <div class="gal aspect-square rounded-[1.5rem] overflow-hidden"><img class="photo" src="{{IMG:salmon-bagel}}" alt="Smoked salmon and avocado bagel" width="346" height="322" loading="lazy"></div>
+      <div class="gal aspect-square rounded-[1.5rem] overflow-hidden"><img class="photo" src="{{IMG:frittata}}" alt="Vegetable frittata" width="346" height="321" loading="lazy"></div>
+      <div class="gal aspect-square rounded-[1.5rem] overflow-hidden"><img class="photo" src="{{IMG:bacon-egg-panini}}" alt="Bacon and egg panini" width="346" height="322" loading="lazy"></div>
+      <div class="gal aspect-square rounded-[1.5rem] overflow-hidden"><img class="photo" src="{{IMG:bacon-egg-bagel}}" alt="Bacon and scrambled egg bagels" width="346" height="322" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT (map with floating card) ================= -->
+<section id="location" class="pb-16 sm:pb-20 scroll-mt-24">
+  <div class="wrap">
+    <div class="relative rounded-[2rem] overflow-hidden bg-sage flex flex-col lg:block lg:min-h-[42rem]">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Amelia+Bakery+and+Cafe,+77+Victoria+Street+West,+Auckland+1010" target="_blank" rel="noopener" class="tap group relative block order-2 aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-0" aria-label="Open map of Amelia Bakery and Cafe, B/77 Victoria Street West, in Google Maps">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="800" height="520" fill="#F1E9DC"/>
+          <path d="M0 0h800v110c-90 26-170 0-260 16S350 160 250 140 80 110 0 126z" fill="#141110" opacity=".9"/>
+          <g stroke="#D9A441" stroke-width="1.5" opacity=".45" fill="none"><path d="M90 50q15-8 30 0t30 0"/><path d="M520 40q15-8 30 0t30 0"/><path d="M330 70q15-8 30 0t30 0"/><path d="M660 76q15-8 30 0t30 0"/></g>
+          <text x="560" y="62" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#D9A441" letter-spacing="3">VIADUCT HARBOUR</text>
+          <g fill="#E6DCCB">
+            <rect x="30" y="170" width="150" height="100" rx="12"/><rect x="240" y="170" width="150" height="100" rx="12"/><rect x="450" y="170" width="140" height="100" rx="12"/><rect x="650" y="170" width="130" height="100" rx="12"/>
+            <rect x="30" y="360" width="150" height="140" rx="12"/><rect x="240" y="360" width="150" height="140" rx="12"/><rect x="450" y="360" width="140" height="140" rx="12"/><rect x="650" y="360" width="130" height="140" rx="12"/>
+          </g>
+          <path d="M-10 315 H820" stroke="#FFFFFF" stroke-width="30"/>
+          <path d="M-10 315 H820" stroke="#D9A441" stroke-width="2" stroke-dasharray="12 12" opacity=".7"/>
+          <text x="575" y="348" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#8C5A2B">Victoria St West</text>
+          <path d="M210 150 V530 M420 150 V530 M620 150 V530" stroke="#FFFFFF" stroke-width="16"/>
+          <g transform="translate(720 290)" fill="#141110" opacity=".5"><path d="M0 -50 L5 -10 L-5 -10Z"/><circle cy="-12" r="7"/><rect x="-2" y="-5" width="4" height="22"/></g>
+          <text x="720" y="352" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="600" fill="#141110" opacity=".5">Sky Tower</text>
+        </svg>
+        <div class="map-pin absolute left-[66%] top-[58%] -translate-x-1/2 -translate-y-full flex flex-col items-center">
+          <img src="{{IMG:logo}}" alt="" width="56" height="56" class="w-14 h-14 rounded-full ring-4 ring-amber shadow-xl transition-transform duration-500 group-hover:-translate-y-1">
+          <div class="w-3 h-3 bg-amber rotate-45 -mt-2"></div>
+          <span class="relative mt-1 flex h-4 w-4"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber opacity-60"></span><span class="relative inline-flex rounded-full h-4 w-4 bg-amber ring-4 ring-oat"></span></span>
+        </div>
+        <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-espresso text-oat px-3 py-1.5 text-xs font-semibold shadow">Open map <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+      </a>
+
+      <div id="find-card" class="order-1 relative z-10 bg-espresso text-oat p-6 xs:p-8 sm:p-10 lg:absolute lg:left-8 lg:top-8 lg:bottom-8 lg:w-[27rem] lg:rounded-[1.75rem] lg:overflow-y-auto no-scrollbar min-w-0">
+        <p class="t-eyebrow text-amber">Visit</p>
+        <h2 class="split t-h2 font-serif mt-3">Come say hi</h2>
+        <ul class="mt-7 space-y-5">
+          <li class="find-row flex gap-4">
+            <i data-lucide="map-pin" class="w-5 h-5 text-amber mt-0.5 shrink-0"></i>
+            <address class="not-italic">B/77 Victoria Street West<br>Auckland CBD, Auckland 1010</address>
+          </li>
+          <li class="find-row flex gap-4">
+            <i data-lucide="clock" class="w-5 h-5 text-amber mt-0.5 shrink-0"></i>
+            <div class="min-w-0"><p>Mon – Sun · 6:00 AM – 4:00 PM</p>
+              <p class="status-badge mt-2 inline-flex items-center gap-2 text-xs font-semibold rounded-full bg-oat/10 px-3 py-1.5"></p></div>
+          </li>
+          <li class="find-row flex gap-4">
+            <i data-lucide="phone" class="w-5 h-5 text-amber mt-3 shrink-0"></i>
+            <a href="tel:+6421396498" class="tap inline-flex items-center min-h-12 text-lg font-semibold hover:text-amber">+64 21 396 498</a>
+          </li>
+        </ul>
+        <div class="mt-7 grid grid-cols-2 gap-2">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Amelia+Bakery+and+Cafe,+77+Victoria+Street+West,+Auckland+CBD,+Auckland+1010" target="_blank" rel="noopener" class="tap lift magnetic col-span-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-amber text-espresso min-h-12 font-bold hover:bg-oat">
+            <i data-lucide="navigation" class="w-4 h-4"></i> Get Directions
+          </a>
+          <a href="https://www.facebook.com/61585464695261/" target="_blank" rel="noopener" class="tap inline-flex items-center justify-center gap-2 rounded-2xl border border-oat/20 min-h-12 text-sm font-semibold hover:bg-oat/10" aria-label="Amelia Bakery and Cafe on Facebook"><i data-lucide="facebook" class="w-4 h-4"></i> Facebook</a>
+          <a href="https://www.instagram.com/amelia_bakery_cafe/" target="_blank" rel="noopener" class="tap inline-flex items-center justify-center gap-2 rounded-2xl border border-oat/20 min-h-12 text-sm font-semibold hover:bg-oat/10" aria-label="Amelia Bakery and Cafe on Instagram"><i data-lucide="instagram" class="w-4 h-4"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-espresso text-oat/60 pt-12 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-12">
+  <div class="wrap flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-center md:text-left">
+    <p class="font-serif text-2xl text-oat flex items-center gap-3"><img src="{{IMG:logo}}" alt="" width="36" height="36" class="w-9 h-9 rounded-full ring-1 ring-oat/20">Amelia <span class="italic text-amber">Bakery &amp; Cafe</span></p>
+    <p>B/77 Victoria Street West • Open daily till 4:00 PM • <a class="tap inline-flex items-center min-h-12 hover:text-amber" href="tel:+6421396498">+64 21 396 498</a></p>
+    <p>© <span id="year">2026</span> Amelia Bakery &amp; Cafe</p>
+  </div>
+</footer>
+
+<!-- ================= MOBILE QUICK-ACTION BAR ================= -->
+<div id="mobile-bar" class="md:hidden fixed bottom-0 inset-x-0 z-50 px-3 pt-2 pb-safe pointer-events-none">
+  <nav class="pointer-events-auto mx-auto max-w-md grid grid-cols-3 gap-1 rounded-2xl bg-oat/85 backdrop-blur-xl backdrop-saturate-150 border border-espresso/10 p-1.5 shadow-[0_18px_40px_-12px_rgba(20,17,16,.45)]" aria-label="Quick actions">
+    <a href="tel:+6421396498" class="tap flex flex-col items-center justify-center gap-1 rounded-xl min-h-14 text-espresso text-[12px] font-semibold active:bg-espresso/5">
+      <i data-lucide="phone" class="w-5 h-5"></i> Call
+    </a>
+    <a href="https://www.ubereats.com/nz/store/amelia-bakery-and-cafe/REdj9CWEUzCaY-qaT-Zusg" target="_blank" rel="noopener" class="tap flex flex-col items-center justify-center gap-1 rounded-xl min-h-14 bg-espresso text-amber text-[12px] font-bold">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i> Order
+    </a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Amelia+Bakery+and+Cafe,+77+Victoria+Street+West,+Auckland+CBD,+Auckland+1010" target="_blank" rel="noopener" class="tap flex flex-col items-center justify-center gap-1 rounded-xl min-h-14 text-espresso text-[12px] font-semibold active:bg-espresso/5">
+      <i data-lucide="navigation" class="w-5 h-5"></i> Directions
+    </a>
+  </nav>
+</div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script>
+(() => {
+'use strict';
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const hasGSAP = typeof window.gsap !== 'undefined';
+const hasST   = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (hasST) gsap.registerPlugin(ScrollTrigger);
+if (hasGSAP) document.documentElement.classList.add('gsap-on');
+
+/* =========================================================
+   MENU DATA — names & prices from Amelia's Uber Eats menu
+   (items without a price: confirm in store)
+   ========================================================= */
+const MENU = {
+  savoury: { caption: 'Sandwiches & savouries — made fresh every day', items: [
+    { name: 'Smoked Salmon & Avocado Bagel', desc: 'Smoked salmon, sliced avocado, capers and cream cheese on a toasted bagel.', price: '19.00', tags: [], img: '{{IMG:salmon-bagel}}' },
+    { name: 'Chicken, Avocado & Cranberry Panini', desc: 'Tender chicken, avocado, spinach and cranberry sauce in a pressed panini.', price: '16.70', tags: [], img: '{{IMG:chicken-panini}}' },
+    { name: 'Bacon & Egg Panini', desc: 'Crispy bacon, egg, melted cheese, tomato and greens, toasted till golden.', price: '16.10', tags: [], img: '{{IMG:bacon-egg-panini}}' },
+    { name: 'Bacon & Scrambled Egg Bagel', desc: 'Fluffy scrambled eggs, bacon and plenty of melted cheese on a bagel.', price: '15.00', tags: [], img: '{{IMG:bacon-egg-bagel}}' },
+    { name: 'Vegetable Frittata', desc: 'Baked egg frittata packed with vegetables and topped with seeds.', price: '13.20', tags: ['Vegetarian','Low Gluten'], img: '{{IMG:frittata}}' },
+    { name: 'Scrambled Egg Croissant', desc: 'Buttery croissant with scrambled eggs, cheese and tomato.', price: '13.00', tags: ['Vegetarian'], img: '{{IMG:egg-croissant}}' },
+    { name: 'Ham & Cheese Croissant', desc: 'A classic: flaky croissant, ham and melted cheese, warmed to order.', price: '', tags: [], icon: 'croissant' },
+  ]},
+  pies: { caption: 'Homemade pies & quiches — baked every morning', items: [
+    { name: 'Steak & Cheese Pie', desc: 'Our most popular: tender steak and melted cheese in flaky golden pastry.', price: '10.00', tags: ['Most Popular'], img: '{{IMG:steak-pie}}' },
+    { name: 'Quiche', desc: 'Light, savoury quiche in a crisp pastry case. Ask what\'s in the cabinet today.', price: '', tags: ['Vegetarian Option'], img: '{{IMG:quiche}}', small: 'rgb(145, 145, 145)' },
+    { name: 'Sausage Roll', desc: 'Flaky puff pastry wrapped around a well-seasoned filling. Perfect on the go.', price: '', tags: [], img: '{{IMG:sausage-roll}}', small: 'rgb(129, 127, 128)' },
+    { name: 'Mince & Cheese Pie', desc: 'The Kiwi favourite: savoury mince and cheese under a golden lid.', price: '', tags: [], icon: 'chef-hat' },
+  ]},
+  sweets: { caption: 'Sweets, coffee & cold drinks — all day', items: [
+    { name: 'Carrot Cake', desc: 'Moist and spiced, with a big swirl of cream cheese icing.', price: '', tags: ['House Favourite'], img: '{{IMG:carrot-cake}}' },
+    { name: 'Cabinet Sweets & Slices', desc: 'Muffins, slices, cheesecake and treats. The cabinet changes every day.', price: '', tags: [], img: '{{IMG:cabinet}}' },
+    { name: 'Iced Coffee', desc: 'Iced latte, mocha or caramel, with syrup add-ons. Great with a pie.', price: '', tags: [], img: '{{IMG:pie-view}}' },
+    { name: 'Hot Coffee', desc: 'Flat whites, lattes, cappuccinos and long blacks, made the way you like.', price: '', tags: [], icon: 'coffee' },
+    { name: 'Frappés', desc: 'Coffee, caramel and chocolate frappés, blended icy cold.', price: '', tags: [], icon: 'cup-soda' },
+    { name: 'Smoothies & Cold Drinks', desc: 'Fruit smoothies, soft drinks and cold drinks to take away.', price: '', tags: ['Vegetarian'], icon: 'glass-water' },
+  ]},
+};
+
+const tagStyle = t => /vegan|vegetarian|gluten/i.test(t) ? 'bg-fern/10 text-fern' : /most|favourite|popular/i.test(t) ? 'bg-amber/30 text-tile' : 'bg-sage text-tile';
+const MEDIA = 'relative w-24 xs:w-28 sm:w-32 aspect-square shrink-0 rounded-2xl overflow-hidden';
+const cardHTML = (item) => {
+  const tags = item.tags.map(t => `<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${tagStyle(t)}">${t}</span>`).join('');
+  const media = item.img
+    ? (item.small
+      ? `<div class="${MEDIA} grid place-items-center isolate" style="background:${item.small}">
+           <img class="absolute inset-0 -z-10 w-full h-full object-cover scale-125 blur-xl opacity-70" src="${item.img}" alt="" aria-hidden="true">
+           <img class="card-img w-[92%] h-auto" style="-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)" src="${item.img}" alt="${item.name} at Amelia Bakery and Cafe" width="160" height="128" loading="lazy">
+         </div>`
+      : `<div class="${MEDIA} bg-sage"><img class="photo card-img" src="${item.img}" alt="${item.name} at Amelia Bakery and Cafe" width="346" height="322" loading="lazy"></div>`)
+    : `<div class="${MEDIA} bg-espresso text-amber grid place-items-center"><i data-lucide="${item.icon || 'croissant'}" class="w-8 h-8"></i></div>`;
+  const price = item.price
+    ? `<p class="shrink-0 rounded-full bg-espresso text-amber text-sm font-bold px-3 py-1">$${item.price}</p>`
+    : `<p class="shrink-0 text-[11px] uppercase tracking-wider font-bold text-espresso/40">In store</p>`;
+  return `<article class="menu-card flex items-center gap-4 sm:gap-5 rounded-[1.5rem] bg-oat border border-espresso/10 p-3 sm:p-4">
+      ${media}
+      <div class="min-w-0 flex-1 pr-1">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <h3 class="font-serif text-[1.35rem] sm:text-2xl leading-tight min-w-0">${item.name}</h3>
+          ${price}
+        </div>
+        <p class="mt-1.5 text-sm text-espresso/65 leading-relaxed">${item.desc}</p>
+        ${tags ? `<div class="mt-2.5 flex flex-wrap gap-1.5">${tags}</div>` : ''}
+      </div>
+    </article>`;
+};
+
+/* =========================================================
+   LIVE OPEN STATUS (Pacific/Auckland)
+   ========================================================= */
+const OPEN = 6 * 60, CLOSE = 16 * 60;  // CONFIRM opening time with Amelia
+function aucklandMinutes() {
+  const p = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+  return (+p.find(x => x.type === 'hour').value % 24) * 60 + +p.find(x => x.type === 'minute').value;
+}
+function renderStatus() {
+  let mins;
+  try { mins = aucklandMinutes(); } catch (e) { return; }
+  let dot, label;
+  if (mins >= OPEN && mins < CLOSE) {
+    const left = CLOSE - mins;
+    dot = left <= 30 ? 'bg-amber text-amber' : 'bg-green-400 text-green-400';
+    label = left <= 30 ? `Closing Soon • ${left} min left` : 'Open Now • Closes at 4:00 PM';
+  } else {
+    dot = 'bg-amber text-amber';
+    label = mins < OPEN ? 'Opens Today • 6:00 AM' : 'Opens Tomorrow • 6:00 AM';
+  }
+  $$('.status-badge').forEach(el => {
+    el.innerHTML = `<span class="relative inline-flex w-2 h-2 rounded-full ${dot} pulse-dot"></span><span>${label}</span>`;
+  });
+}
+renderStatus();
+setInterval(renderStatus, 30000);
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+const drawIcons = () => window.lucide && lucide.createIcons();
+
+/* =========================================================
+   SPLIT HEADINGS INTO MASKED WORDS (keeps inner markup)
+   ========================================================= */
+function splitWords(el) {
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const o = document.createElement('span'); o.className = 'w';
+          const i = document.createElement('span'); i.className = 'wi'; i.textContent = part;
+          o.appendChild(i); frag.appendChild(o);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName.toLowerCase() !== 'svg') walk(n);
+    });
+  };
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  walk(el);
+  $$('.w', el).forEach(w => w.setAttribute('aria-hidden', 'true'));
+}
+if (hasGSAP && !reduceMotion) $$('.split').forEach(splitWords);
+/* Marquee: duplicate the set once so the loop is seamless (CSS fallback uses it too) */
+{ const set = $('.marquee-set'); set.parentNode.appendChild(set.cloneNode(true)); }
+
+/* =========================================================
+   LENIS SMOOTH SCROLL  (synced with ScrollTrigger)
+   ========================================================= */
+let lenis = null;
+if (window.Lenis && hasST && !reduceMotion) {
+  lenis = new Lenis({
+    duration: 1.15,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    syncTouch: true,          // buttery on touch screens too
+    syncTouchLerp: 0.085,
+    touchInertiaMultiplier: 30,
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+const scrollToTarget = (target) => {
+  const el = typeof target === 'string' ? $(target) : target;
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { offset: -84, duration: 1.4 });
+  else el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+};
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  if (id.length < 2 || !$(id)) return;
+  e.preventDefault();
+  closeDrawer();
+  scrollToTarget(id === '#top' ? document.body : id);
+}));
+
+/* =========================================================
+   MOBILE DRAWER
+   ========================================================= */
+const drawer = $('#drawer'), burger = $('#burger');
+function openDrawer() {
+  drawer.dataset.open = 'true'; burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu');
+  document.body.classList.add('drawer-open');
+  $('#navbar').classList.remove('nav-hidden');
+  lenis ? lenis.stop() : (document.documentElement.style.overflow = 'hidden');
+  setTimeout(() => $('.drawer-link', drawer)?.focus({ preventScroll: true }), 350);
+}
+function closeDrawer() {
+  if (drawer.dataset.open !== 'true') return;
+  drawer.dataset.open = 'false'; burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
+  document.body.classList.remove('drawer-open');
+  lenis ? lenis.start() : (document.documentElement.style.overflow = '');
+}
+burger.addEventListener('click', () => drawer.dataset.open === 'true' ? closeDrawer() : openDrawer());
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); burger.focus(); } });
+matchMedia('(min-width: 1024px)').addEventListener('change', e => e.matches && closeDrawer());
+
+/* =========================================================
+   MENU TABS + SLIDING PILL
+   ========================================================= */
+const panel = $('#panel'), caption = $('#tab-caption'), pill = $('#tab-pill'), scroller = $('#tab-scroller');
+const tabs = $$('[role="tab"]');
+let currentCat = 'savoury', switching = false;
+
+function movePill(tab, instant) {
+  if (instant) pill.style.transition = 'none';
+  pill.style.width = tab.offsetWidth + 'px';
+  pill.style.transform = `translate3d(${tab.offsetLeft}px,0,0)`;
+  if (instant) { pill.offsetWidth; pill.style.transition = ''; }
+  // keep the active tab in view on small screens
+  const target = tab.offsetLeft - (scroller.clientWidth - tab.offsetWidth) / 2;
+  scroller.scrollTo({ left: Math.max(0, target), behavior: instant ? 'auto' : 'smooth' });
+}
+
+function animateCards() {
+  if (!hasGSAP || reduceMotion) return;
+  const cards = [...panel.children];
+  cards.forEach(c => c.classList.add('is-animating'));
+  gsap.fromTo(cards,
+    { y: 40, opacity: 0, clipPath: 'inset(12% 0% 0% 0% round 1.5rem)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 1.5rem)', duration: .85, stagger: .055, ease: 'power4.out', overwrite: true,
+      onComplete: () => { gsap.set(cards, { clearProps: 'transform,translate,rotate,scale,opacity,clipPath' }); cards.forEach(c => c.classList.remove('is-animating')); } });
+}
+
+function renderMenu(cat, animate) {
+  // Photo cards that don't fill a full row of 3 span two rows on desktop → no gaps, no stretched text cards
+  const items = MENU[cat].items, photos = items.filter(i => i.img), leftover = photos.slice(photos.length - (photos.length % 3));
+  panel.innerHTML = items.map(i => cardHTML(i, photos.length % 3 && leftover.includes(i))).join('');
+  caption.textContent = MENU[cat].caption;
+  panel.setAttribute('aria-labelledby', 'tab-' + cat);
+  window.lucide && lucide.createIcons();
+  if (animate) animateCards();
+  if (hasST) ScrollTrigger.refresh();
+}
+
+function selectTab(tab) {
+  const cat = tab.dataset.cat;
+  if (cat === currentCat || switching) return;
+  tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  movePill(tab);
+  currentCat = cat;
+  if (hasGSAP && !reduceMotion && panel.children.length) {
+    switching = true;
+    // lock height to avoid page jump while cards swap (zero CLS)
+    panel.style.minHeight = panel.offsetHeight + 'px';
+    gsap.to(panel.children, { y: -16, opacity: 0, duration: .25, stagger: .02, ease: 'power2.in', onComplete: () => {
+      renderMenu(cat, true);
+      switching = false;
+      gsap.delayedCall(.9, () => { panel.style.minHeight = ''; });
+    }});
+  } else renderMenu(cat, false);
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    tabs[n].focus(); selectTab(tabs[n]);
+  });
+});
+renderMenu('savoury', false);
+const syncPill = () => movePill(tabs.find(t => t.getAttribute('aria-selected') === 'true'), true);
+syncPill();
+addEventListener('resize', syncPill);
+document.fonts && document.fonts.ready.then(() => { syncPill(); hasST && ScrollTrigger.refresh(); });
+
+/* =========================================================
+   NAVBAR hide on scroll down / show on scroll up
+   ========================================================= */
+if (hasST) {
+  ScrollTrigger.create({
+    start: 'top -120', end: 'max',
+    onUpdate: self => {
+      if (document.body.classList.contains('drawer-open')) return;
+      $('#navbar').classList.toggle('nav-hidden', self.direction === 1 && self.scroll() > 300);
+    },
+    onLeaveBack: () => $('#navbar').classList.remove('nav-hidden'),
+  });
+}
+
+/* =========================================================
+   CINEMATIC CHOREOGRAPHY — same richness on mobile & desktop
+   (only transform / opacity / clip-path → GPU, 60fps)
+   ========================================================= */
+if (hasGSAP && !reduceMotion) {
+  const mm = gsap.matchMedia();
+  mm.add({ isDesktop: '(min-width: 768px)', isMobile: '(max-width: 767px)', finePointer: '(pointer: fine)' }, ctx => {
+    const { isDesktop, finePointer } = ctx.conditions;
+    const cleanups = [];
+    const dist = isDesktop ? 1 : .7;   // slightly shorter travel on phones, same choreography
+
+    /* --- Hero intro timeline --- */
+    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    tl.from('#navbar nav', { yPercent: -120, opacity: 0, duration: 1 })
+      .from('.hero-fade', { y: 26 * dist, opacity: 0, duration: 1, stagger: .09 }, .15)
+      .from('[data-hero] .wi', { yPercent: 115, rotate: 4, duration: 1.25, stagger: .045 }, .25)
+      .fromTo('#underline', { strokeDasharray: 140, strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut' }, '-=.55')
+      .from('.hero-blob', { scale: .6, rotate: -20, opacity: 0, duration: 1.6, ease: 'expo.out' }, .2)
+      .from('.hero-img', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.35, stagger: .14, ease: 'expo.inOut', clearProps: 'clipPath' }, .3)
+      .from('.hero-img img', { scale: 1.45, duration: 1.8, stagger: .14, ease: 'expo.out' }, .55)
+      .from('.hero-chip', { y: 30, scale: .85, opacity: 0, duration: .9, ease: 'back.out(1.7)' }, '-=1')
+      .from('#mobile-bar nav', { yPercent: 160, duration: 1, ease: 'expo.out' }, .9);
+
+    if (!hasST) return;
+
+    /* --- Masked heading reveals --- */
+    $$('.split:not([data-hero])').forEach(h => {
+      gsap.from($$('.wi', h), { yPercent: 115, rotate: 3, duration: 1.15, stagger: .04, ease: 'power4.out',
+        scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    });
+
+    /* --- Generic fade-ups --- */
+    $$('.reveal').forEach(el => gsap.from(el, { y: 30 * dist, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+
+    /* --- Parallax on hero + bento photos (scrubbed) --- */
+    $$('[data-parallax]').forEach(frame => {
+      const img = $('img', frame), k = parseFloat(frame.dataset.parallax) || 1;
+      gsap.set(img, { scale: 1 + .12 * k * (isDesktop ? 1 : .8) + .05 });
+      gsap.fromTo(img, { yPercent: -5 * k * dist }, { yPercent: 5 * k * dist, ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    // whole hero collage drifts a touch slower than the page
+    gsap.to('.hero-blob', { yPercent: 10, rotate: 8, ease: 'none', scrollTrigger: { trigger: '.hero-blob', start: 'top top', end: 'bottom top', scrub: true } });
+
+    /* --- Kinetic marquee: constant drift, accelerates & reverses with scroll velocity --- */
+    const track = $('.marquee-track');
+    const loop = gsap.to(track, { xPercent: -50, duration: isDesktop ? 34 : 24, ease: 'none', repeat: -1 });
+    let dir = 1;
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => {
+      const v = self.getVelocity();
+      if (self.direction !== dir) dir = self.direction;
+      gsap.to(loop, { timeScale: dir * (1 + Math.min(Math.abs(v) / 450, 5)), duration: .25, overwrite: true });
+      gsap.to(loop, { timeScale: dir, duration: 1.2, delay: .25, ease: 'power2.out', overwrite: false });
+    }});
+
+    /* --- Menu cards on first view --- */
+    ScrollTrigger.create({ trigger: '#panel', start: 'top 88%', once: true, onEnter: () => animateCards() });
+
+    /* --- Bento: clip-path iris reveal --- */
+    gsap.from('.bento', { clipPath: 'inset(18% 10% 18% 10% round 2rem)', opacity: 0, y: 40 * dist, duration: 1.3, stagger: .12, ease: 'expo.out', clearProps: 'clipPath,transform,opacity',
+      scrollTrigger: { trigger: '#vibe .bento', start: 'top 85%', once: true } });
+
+    /* --- Reviews & score tiles --- */
+    gsap.from('.score', { y: 30 * dist, opacity: 0, scale: .92, duration: .9, stagger: .1, ease: 'back.out(1.6)', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '.score', start: 'top 90%', once: true } });
+    $$('.count').forEach(c => {
+      const to = parseFloat(c.dataset.to), o = { v: 0 };
+      gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => c.textContent = o.v.toFixed(1),
+        scrollTrigger: { trigger: c, start: 'top 92%', once: true } });
+    });
+    $$('.review').forEach((r, i) => gsap.from(r, { x: (i % 2 ? -40 : 40) * dist, y: 20, opacity: 0, duration: 1.1, ease: 'power4.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: r, start: 'top 90%', once: true } }));
+
+    /* --- Gallery: staggered curtain reveal --- */
+    gsap.from('.gal', { clipPath: 'inset(100% 0% 0% 0% round 1rem)', duration: 1.1, stagger: .08, ease: 'expo.inOut', clearProps: 'clipPath',
+      scrollTrigger: { trigger: '.gal', start: 'top 92%', once: true } });
+    gsap.from('.gal img', { scale: 1.35, duration: 1.6, stagger: .08, ease: 'expo.out',
+      scrollTrigger: { trigger: '.gal', start: 'top 92%', once: true } });
+
+    /* --- Location card --- */
+    gsap.from('#find-card', { clipPath: 'inset(8% 6% 8% 6% round 2.25rem)', y: 40 * dist, duration: 1.3, ease: 'expo.out', clearProps: 'clipPath',
+      scrollTrigger: { trigger: '#find-card', start: 'top 88%', once: true } });
+    gsap.from('.find-row', { x: -24 * dist, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out',
+      scrollTrigger: { trigger: '#find-card', start: 'top 75%', once: true } });
+    gsap.from('.map-pin', { y: -60, opacity: 0, duration: 1.1, ease: 'bounce.out',
+      scrollTrigger: { trigger: '.map-pin', start: 'top 85%', once: true } });
+
+    /* --- Magnetic buttons (mouse only) --- */
+    if (finePointer) {
+      $$('.magnetic').forEach(btn => {
+        const xTo = gsap.quickTo(btn, 'x', { duration: .5, ease: 'power3.out' });
+        const yTo = gsap.quickTo(btn, 'y', { duration: .5, ease: 'power3.out' });
+        const move = e => { const r = btn.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); };
+        const leave = () => { xTo(0); yTo(0); };
+        btn.addEventListener('mousemove', move); btn.addEventListener('mouseleave', leave);
+        cleanups.push(() => { btn.removeEventListener('mousemove', move); btn.removeEventListener('mouseleave', leave); });
+      });
+    }
+    return () => cleanups.forEach(f => f());
+  });
+
+  /* Safety net: never leave above-the-fold content invisible if a CDN is slow */
+  setTimeout(() => {
+    $$('.hero-fade, .hero-img, .hero-chip, .hero-blob, [data-hero] .wi, #navbar nav, #mobile-bar nav').forEach(el => {
+      if (parseFloat(getComputedStyle(el).opacity) < .05) gsap.set(el, { clearProps: 'all' });
+    });
+  }, 4000);
+}
+
+drawIcons();
+$('#year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
